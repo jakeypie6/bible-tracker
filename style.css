@@ -1,0 +1,477 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f0;
+    color: #263b30;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 36px;
+}
+
+.book {
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+}
+
+.chapter {
+    width: 40px;
+    height: 40px;
+    margin: 4px;
+    border: none;
+    border-radius: 6px;
+    background: #e5e7eb;
+    cursor: pointer;
+}
+
+.chapter.read {
+    background: #39734f;
+    color: white;
+}
+
+
+summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+summary::before {
+    content: "▸";
+    margin-right: 10px;
+}
+
+summary span:first-of-type {
+    margin-right: auto;
+}
+
+details[open] summary::before {
+    content: "▾";
+}
+
+.progress-bar {
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #39734f;
+    border-radius: 10px;
+}
+
+.chapter-grid {
+    margin-top: 15px;
+}
+
+.chapter:hover {
+    opacity: 0.75;
+}
+
+.book {
+    border: 1px solid #e5e7eb;
+}
+
+
+/* Dashboard */
+
+.dashboard {
+    margin: 30px 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.stat-card p {
+    color: #6b7280;
+    font-size: 14px;
+    margin: 0;
+}
+
+.stat-card h2 {
+    font-size: 32px;
+    color: #39734f;
+    margin: 12px 0;
+}
+
+.stat-card span {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+/* Overall progress */
+
+.overall-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.overall-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.overall-heading h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.overall-heading strong {
+    color: #39734f;
+    font-size: 24px;
+}
+
+.overall-progress-bar {
+    height: 14px;
+    background: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#overall-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #39734f;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+#chapters-remaining {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 0;
+}
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h2 {
+        font-size: 26px;
+    }
+
+    body {
+        margin: 15px auto;
+        padding: 12px;
+    }
+}
+
+
+/* Search and filters */
+
+.filter-panel {
+    margin-top: 35px;
+    margin-bottom: 20px;
+}
+
+#book-search {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    font-size: 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background: white;
+    color: #263b30;
+    outline: none;
+}
+
+#book-search:focus {
+    border-color: #39734f;
+}
+
+.filter-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.filter-row select {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: white;
+    color: #263b30;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#results-count {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.empty-message {
+    text-align: center;
+    color: #6b7280;
+    padding: 30px;
+}
+
+
+.complete-book {
+    display: block;
+    margin-top: 15px;
+    padding: 10px 16px;
+    border: 1px solid #39734f;
+    border-radius: 8px;
+    background: transparent;
+    color: #39734f;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.complete-book:hover {
+    background: #39734f;
+    color: white;
+}
+
+
+/* Reading history popup */
+
+#reading-dialog {
+    width: 420px;
+    max-width: calc(100% - 60px);
+    max-height: 80vh;
+    border: none;
+    border-radius: 16px;
+    padding: 25px;
+    color: #263b30;
+    background: white;
+    box-shadow: 0 10px 50px #00000030;
+}
+
+#reading-dialog::backdrop {
+    background: #00000066;
+}
+
+.dialog-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dialog-heading h2 {
+    margin: 0;
+}
+
+#close-dialog {
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    cursor: pointer;
+    color: #6b7280;
+}
+
+#reading-count {
+    color: #39734f;
+    font-weight: bold;
+}
+
+.reading-entry {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.remove-reading {
+    background: transparent;
+    border: none;
+    color: #b45353;
+    cursor: pointer;
+}
+
+.reading-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+#reading-date {
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#add-reading {
+    background: #39734f;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* Repeated chapter readings */
+
+.chapter {
+    position: relative;
+    vertical-align: top;
+}
+
+.reading-badge {
+    position: absolute;
+    bottom: 2px;
+    right: 4px;
+    font-size: 9px;
+    color: white;
+}
+
+.stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 700px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* Reading activity */
+
+.activity-section {
+    margin: 35px 0;
+}
+
+.activity-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.calendar-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.calendar-card h3 {
+    margin-top: 0;
+}
+
+.calendar-scroll {
+    overflow-x: auto;
+    padding: 5px 5px 10px 5px;
+}
+
+#reading-calendar {
+    display: grid;
+    grid-template-rows: 20px repeat(7, 13px);
+    grid-auto-columns: 13px;
+    gap: 3px;
+    width: max-content;
+}
+
+.calendar-month {
+    font-size: 10px;
+    color: #6b7280;
+    white-space: nowrap;
+}
+
+.calendar-day {
+    width: 13px;
+    height: 13px;
+    border: none;
+    padding: 0;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.calendar-day:hover {
+    outline: 2px solid #263b30;
+    outline-offset: -2px;
+}
+
+.calendar-day.selected {
+    outline: 2px solid #263b30;
+    outline-offset: -2px;
+}
+
+.level-0 {
+    background: #e5e7eb;
+}
+
+.level-1 {
+    background: #a9cfb1;
+}
+
+.level-2 {
+    background: #79ad88;
+}
+
+.level-3 {
+    background: #39734f;
+}
+
+.level-4 {
+    background: #245236;
+}
+
+.calendar-legend {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    margin-top: 15px;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+#selected-day-history {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
+.daily-reading-entry {
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+@media (max-width: 700px) {
+    .activity-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

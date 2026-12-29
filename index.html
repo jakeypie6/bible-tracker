@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bible Tracker 2027</title>
+    <link rel="stylesheet" href="style.css">
+
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#39734f">
+
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+</head>
+<body>
+
+    <h1>Bible Reading Tracker</h1>
+    <p>2027 Reading Progress</p>
+
+
+<div class="dashboard">
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <p>Chapters Read</p>
+            <h2 id="chapters-read">0</h2>
+            <span>of 1,189 chapters</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Books Completed</p>
+            <h2 id="books-completed">0 / 66</h2>
+            <span id="books-remaining">66 books remaining</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Old Testament</p>
+            <h2 id="ot-percentage">0%</h2>
+            <span id="ot-count">0 of 929 chapters</span>
+        </div>
+
+        <div class="stat-card">
+            <p>New Testament</p>
+            <h2 id="nt-percentage">0%</h2>
+            <span id="nt-count">0 of 260 chapters</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Chapter Readings</p>
+            <h2 id="total-readings">0</h2>
+            <span>Including repeated readings</span>
+        </div>
+
+
+    </div>
+
+    <div class="overall-card">
+
+        <div class="overall-heading">
+            <h3>Overall Bible Progress</h3>
+            <strong id="overall-percentage">0%</strong>
+        </div>
+
+        <div class="overall-progress-bar">
+            <div id="overall-progress-fill"></div>
+        </div>
+
+        <p id="chapters-remaining">1,189 chapters remaining</p>
+
+    </div>
+
+</div>
+
+
+<section class="activity-section">
+
+    <h2>Reading Activity</h2>
+
+    <div class="activity-stats">
+
+        <div class="stat-card">
+            <p>Days Read</p>
+            <h2 id="days-read">0</h2>
+            <span>Days spent reading Scripture</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Current Streak</p>
+            <h2 id="current-streak">0</h2>
+            <span>Consecutive days</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Longest Streak</p>
+            <h2 id="longest-streak">0</h2>
+            <span>Personal best</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Daily Average</p>
+            <h2 id="daily-average">0</h2>
+            <span>Chapters per active day</span>
+        </div>
+
+    </div>
+
+    <div class="calendar-card">
+
+        <h3>2027 Reading Calendar</h3>
+
+        <div class="calendar-scroll">
+            <div id="reading-calendar"></div>
+        </div>
+
+        <div class="calendar-legend">
+            <span>Less</span>
+            <div class="calendar-day level-0"></div>
+            <div class="calendar-day level-1"></div>
+            <div class="calendar-day level-2"></div>
+            <div class="calendar-day level-3"></div>
+            <div class="calendar-day level-4"></div>
+            <span>More</span>
+        </div>
+
+        <div id="selected-day-history">
+            Select a day to view your reading history.
+        </div>
+
+    </div>
+
+</section>
+
+<div class="filter-panel">
+
+    <h2>Explore the Bible</h2>
+
+    <input
+        type="search"
+        id="book-search"
+        placeholder="Search for a book..."
+    >
+
+    <div class="filter-row">
+
+        <select id="testament-filter">
+            <option value="all">All Books</option>
+            <option value="ot">Old Testament</option>
+            <option value="nt">New Testament</option>
+        </select>
+
+        <select id="status-filter">
+            <option value="all">All Reading Statuses</option>
+            <option value="completed">Completed</option>
+            <option value="progress">In Progress</option>
+            <option value="unread">Not Started</option>
+        </select>
+
+    </div>
+
+    <p id="results-count">66 books</p>
+
+</div>
+
+    <div id="bible"></div>
+
+<dialog id="reading-dialog">
+
+    <div class="dialog-heading">
+        <h2 id="dialog-title">Chapter</h2>
+
+        <button id="close-dialog" aria-label="Close">
+            &times;
+        </button>
+    </div>
+
+    <p id="reading-count"></p>
+
+    <h3>Reading History</h3>
+
+    <div id="reading-dates"></div>
+
+    <div class="reading-form">
+
+        <label for="reading-date">Date read</label>
+
+        <input
+            type="date"
+            id="reading-date"
+            min="2027-01-01"
+            max="2027-12-31"
+            required
+        >
+
+        <button id="add-reading">
+            + Record Reading
+        </button>
+
+    </div>
+
+</dialog>
+
+    <script src="script.js"></script>
+</body>
+</html>
