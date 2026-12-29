@@ -908,3 +908,269 @@ if ("serviceWorker" in navigator) {
     });
 
 }
+
+
+// =================================
+// APP NAVIGATION
+// =================================
+
+const navButtons = document.querySelectorAll(".nav-button");
+const appPages = document.querySelectorAll(".app-page");
+
+function showPage(pageId) {
+
+    appPages.forEach(page => {
+        page.hidden = page.id !== pageId;
+    });
+
+    navButtons.forEach(button => {
+
+        const isActive = button.dataset.page === pageId;
+
+        button.classList.toggle("active", isActive);
+
+        if (isActive) {
+            button.setAttribute("aria-current", "page");
+        } else {
+            button.removeAttribute("aria-current");
+        }
+
+    });
+
+    window.scrollTo(0, 0);
+
+}
+
+navButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+        showPage(button.dataset.page);
+    });
+
+});
+
+showPage("dashboard-page");
+
+
+// =================================
+// QUICK READING LOG
+// =================================
+
+const quickDialog = document.getElementById("quick-log-dialog");
+const quickBook = document.getElementById("quick-book");
+const quickStart = document.getElementById("quick-start");
+const quickEnd = document.getElementById("quick-end");
+const quickDate = document.getElementById("quick-date");
+const quickPreview = document.getElementById("quick-preview");
+const quickSave = document.getElementById("save-quick-log");
+
+// Add all 66 Bible books to the dropdown
+
+for (const book of Object.keys(bible)) {
+
+    const option = document.createElement("option");
+
+    option.value = book;
+    option.textContent = book;
+
+    quickBook.appendChild(option);
+
+}
+
+// Check whether the chapter range is valid
+
+function validQuickRange() {
+
+    const start = Number(quickStart.value);
+    const end = Number(quickEnd.value);
+    const maximum = bible[quickBook.value];
+
+    return Number.isInteger(start) &&
+           Number.isInteger(end) &&
+           start >= 1 &&
+           end >= start &&
+           end <= maximum;
+
+}
+
+// Update the reading preview
+
+function updateQuickPreview() {
+
+    const book = quickBook.value;
+    const start = Number(quickStart.value);
+    const end = Number(quickEnd.value);
+
+    if (!validQuickRange()) {
+
+        quickPreview.textContent =
+            "Please enter a valid chapter range.";
+
+        quickSave.disabled = true;
+
+        return;
+
+    }
+
+    const count = end - start + 1;
+
+    const reference = start === end
+        ? `${book} ${start}`
+        : `${book} ${start}–${end}`;
+
+    quickPreview.textContent =
+        `${reference} • ${count} chapter ${count === 1 ? "reading" : "readings"}`;
+
+    quickSave.textContent =
+        `Record ${count} ${count === 1 ? "Chapter" : "Chapters"}`;
+
+    quickSave.disabled = false;
+
+}
+
+// Update chapter limits when changing books
+
+function updateQuickLimits() {
+
+    const maximum = bible[quickBook.value];
+
+    quickStart.max = maximum;
+    quickEnd.max = maximum;
+
+    quickStart.value = 1;
+    quickEnd.value = 1;
+
+    updateQuickPreview();
+
+}
+
+// Open the logging window
+
+document.getElementById("open-quick-log").onclick = () => {
+
+    quickDate.value = getDefaultDate();
+
+    updateQuickLimits();
+
+    quickDialog.showModal();
+
+};
+
+// Close the logging window
+
+document.getElementById("close-quick-log").onclick = () => {
+
+    quickDialog.close();
+
+};
+
+// Update the preview when values change
+
+quickBook.addEventListener("change", updateQuickLimits);
+
+quickStart.addEventListener("input", updateQuickPreview);
+
+quickEnd.addEventListener("input", updateQuickPreview);
+
+// Save the entire reading session
+
+document.getElementById("quick-log-form")
+    .addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        if (!validQuickRange()) return;
+
+        if (!quickDate.reportValidity()) return;
+
+        const book = quickBook.value;
+        const start = Number(quickStart.value);
+        const end = Number(quickEnd.value);
+        const date = quickDate.value;
+
+        if (!readingHistory[book]) {
+            readingHistory[book] = {};
+        }
+
+        for (let chapter = start; chapter <= end; chapter++) {
+
+            if (!readingHistory[book][chapter]) {
+                readingHistory[book][chapter] = [];
+            }
+
+            readingHistory[book][chapter].push(date);
+
+        }
+
+        saveHistory();
+
+        renderBible();
+
+        quickDialog.close();
+
+    });
+
+// =================================
+// DARK MODE
+// =================================
+
+const themeToggle = document.getElementById("theme-toggle");
+const themeIcon = document.getElementById("theme-icon");
+
+const moonIcon = `
+    <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1
+             9 9 0 1 0 20.9 13.35Z"/>
+`;
+
+const sunIcon = `
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2V4 M12 20V22
+             M2 12H4 M20 12H22
+             M4.93 4.93L6.34 6.34
+             M17.66 17.66L19.07 19.07
+             M4.93 19.07L6.34 17.66
+             M17.66 6.34L19.07 4.93"/>
+`;
+
+function applyTheme(theme) {
+
+    const isDark = theme === "dark";
+
+    document.documentElement.classList.toggle(
+        "dark-mode",
+        isDark
+    );
+
+    themeIcon.innerHTML = isDark ? sunIcon : moonIcon;
+
+    themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+
+    document.querySelector('meta[name="theme-color"]')
+        .setAttribute(
+            "content",
+            isDark ? "#141e18" : "#39734f"
+        );
+
+    localStorage.setItem("bible-tracker-theme", theme);
+
+}
+
+const savedTheme = localStorage.getItem("bible-tracker-theme");
+
+const preferredTheme = window.matchMedia(
+    "(prefers-color-scheme: dark)"
+).matches ? "dark" : "light";
+
+applyTheme(savedTheme || preferredTheme);
+
+themeToggle.addEventListener("click", () => {
+
+    const isDark = document.documentElement
+        .classList.contains("dark-mode");
+
+    applyTheme(isDark ? "light" : "dark");
+
+});

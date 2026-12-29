@@ -475,3 +475,870 @@ details[open] summary::before {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+
+/* =================================
+   MOBILE LAYOUT
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+
+    body {
+        margin: 0 auto;
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 26px;
+        margin-top: 12px;
+        margin-bottom: 6px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .dashboard {
+        margin: 20px 0;
+    }
+
+    .stats-grid,
+    .activity-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .stats-grid .stat-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .stat-card {
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    .stat-card p {
+        font-size: 12px;
+    }
+
+    .stat-card h2 {
+        font-size: 25px;
+        margin: 8px 0;
+    }
+
+    .stat-card span {
+        font-size: 11px;
+    }
+
+    .overall-card,
+    .calendar-card {
+        padding: 15px;
+    }
+
+    .overall-heading h3 {
+        font-size: 15px;
+    }
+
+    .overall-heading strong {
+        font-size: 20px;
+    }
+
+    .book {
+        padding: 15px;
+        margin-bottom: 10px;
+    }
+
+    summary {
+        font-size: 16px;
+    }
+
+    .chapter-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+        gap: 6px;
+    }
+
+    .chapter {
+        width: 100%;
+        height: 44px;
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .complete-book {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .filter-row {
+        flex-direction: column;
+    }
+
+    .filter-row select {
+        width: 100%;
+        font-size: 16px;
+    }
+
+    #reading-dialog {
+        width: calc(100% - 32px);
+        max-width: 420px;
+        padding: 20px;
+    }
+
+    #add-reading {
+        min-height: 44px;
+    }
+
+    .remove-reading {
+        min-height: 44px;
+    }
+
+}
+
+/* =================================
+   BOTTOM NAVIGATION
+================================= */
+
+body {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+}
+
+.app-page[hidden] {
+    display: none !important;
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+
+    background: white;
+    border-top: 1px solid #e5e7eb;
+
+    padding: 8px 12px;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+
+    box-shadow: 0 -4px 20px #00000008;
+}
+
+.nav-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+    flex: 1;
+    max-width: 180px;
+    min-height: 54px;
+
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #6b7280;
+
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.nav-button svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.nav-button.active {
+    color: #39734f;
+    background: #e6efe7;
+    font-weight: bold;
+}
+
+.nav-button:hover {
+    background: #f0f4ef;
+}
+
+/* =================================
+   QUICK READING LOG
+================================= */
+
+.bible-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.bible-heading h2 {
+    margin: 0;
+}
+
+#open-quick-log {
+    background: #39734f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 16px;
+    min-height: 44px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#quick-log-dialog {
+    width: 420px;
+    max-width: calc(100% - 32px);
+    max-height: 85vh;
+    border: none;
+    border-radius: 16px;
+    padding: 25px;
+    background: white;
+    color: #263b30;
+    box-shadow: 0 10px 50px #00000030;
+}
+
+#quick-log-dialog::backdrop {
+    background: #00000066;
+}
+
+#close-quick-log {
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    color: #6b7280;
+    cursor: pointer;
+}
+
+#quick-log-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+#quick-log-form label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+#quick-log-form input,
+#quick-log-form select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: white;
+    color: #263b30;
+    font-size: 16px;
+}
+
+.chapter-range {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.chapter-range div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#quick-preview {
+    background: #e6efe7;
+    color: #39734f;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+#save-quick-log {
+    background: #39734f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 15px;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+#save-quick-log:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+
+    #quick-log-dialog {
+        padding: 20px;
+    }
+
+    .bible-heading h2 {
+        font-size: 18px;
+    }
+
+}
+
+/* =================================
+   APP HEADER AND THEME BUTTON
+================================= */
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.app-header h1 {
+    margin-bottom: 6px;
+}
+
+.app-header p {
+    margin-top: 0;
+    color: #6b7280;
+}
+
+#theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    background: white;
+    color: #39734f;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+#theme-toggle svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* =================================
+   DARK MODE
+================================= */
+
+html.dark-mode {
+    color-scheme: dark;
+    background: #141e18;
+}
+
+.dark-mode body {
+    background: #141e18;
+    color: #e8eee9;
+}
+
+/* Cards and panels */
+
+.dark-mode .stat-card,
+.dark-mode .overall-card,
+.dark-mode .calendar-card,
+.dark-mode .book,
+.dark-mode .bottom-nav,
+.dark-mode #reading-dialog,
+.dark-mode #quick-log-dialog {
+    background: #202e25;
+    border-color: #35463a;
+    color: #e8eee9;
+}
+
+/* Secondary text */
+
+.dark-mode .stat-card p,
+.dark-mode .stat-card span,
+.dark-mode .app-header p,
+.dark-mode #chapters-remaining,
+.dark-mode #results-count,
+.dark-mode .calendar-month,
+.dark-mode .calendar-legend,
+.dark-mode .empty-message {
+    color: #a0b1a5;
+}
+
+/* Statistics */
+
+.dark-mode .stat-card h2,
+.dark-mode .overall-heading strong,
+.dark-mode #reading-count {
+    color: #a9cfb1;
+}
+
+/* Progress bars */
+
+.dark-mode .progress-bar,
+.dark-mode .overall-progress-bar {
+    background: #35463a;
+}
+
+.dark-mode .progress-fill,
+.dark-mode #overall-progress-fill {
+    background: #79ad88;
+}
+
+/* Chapter buttons */
+
+.dark-mode .chapter {
+    background: #35463a;
+    color: #e8eee9;
+}
+
+.dark-mode .chapter.read {
+    background: #39734f;
+    color: white;
+}
+
+/* Inputs and dropdowns */
+
+.dark-mode #book-search,
+.dark-mode .filter-row select,
+.dark-mode #reading-date,
+.dark-mode #quick-log-form input,
+.dark-mode #quick-log-form select {
+    background: #293b30;
+    border-color: #425548;
+    color: #e8eee9;
+}
+
+.dark-mode #book-search::placeholder {
+    color: #a0b1a5;
+}
+
+/* Navigation */
+
+.dark-mode .nav-button {
+    color: #a0b1a5;
+}
+
+.dark-mode .nav-button.active {
+    background: #354b3b;
+    color: #a9cfb1;
+}
+
+.dark-mode .nav-button:hover {
+    background: #293b30;
+}
+
+/* Reading calendar */
+
+.dark-mode .level-0 {
+    background: #35463a;
+}
+
+.dark-mode .level-1 {
+    background: #365b40;
+}
+
+.dark-mode .level-2 {
+    background: #497c56;
+}
+
+.dark-mode .level-3 {
+    background: #79ad88;
+}
+
+.dark-mode .level-4 {
+    background: #a9cfb1;
+}
+
+.dark-mode .calendar-day:hover,
+.dark-mode .calendar-day.selected {
+    outline-color: #e8eee9;
+}
+
+/* Reading history */
+
+.dark-mode .reading-entry,
+.dark-mode .daily-reading-entry,
+.dark-mode #selected-day-history {
+    border-color: #35463a;
+}
+
+.dark-mode .remove-reading {
+    color: #f0a0a0;
+}
+
+.dark-mode #close-dialog,
+.dark-mode #close-quick-log {
+    color: #a0b1a5;
+}
+
+/* Other buttons */
+
+.dark-mode #theme-toggle {
+    background: #293b30;
+    border-color: #425548;
+    color: #e8eee9;
+}
+
+.dark-mode .complete-book {
+    border-color: #79ad88;
+    color: #a9cfb1;
+}
+
+.dark-mode .complete-book:hover {
+    background: #39734f;
+    color: white;
+}
+
+.dark-mode #quick-preview {
+    background: #354b3b;
+    color: #a9cfb1;
+}
+
+/* =================================
+   FINAL VISUAL REFINEMENTS
+================================= */
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* App header */
+
+.app-header {
+    margin-bottom: 25px;
+}
+
+.app-header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(32px, 6vw, 46px);
+    font-weight: normal;
+    letter-spacing: -1.5px;
+    margin: 4px 0 0;
+}
+
+.app-header .app-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #39734f;
+    margin: 0;
+}
+
+#theme-toggle {
+    border-radius: 50%;
+}
+
+/* Dashboard layout */
+
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Featured progress card */
+
+.overall-card {
+    order: -1;
+    margin-top: 0;
+    padding: 25px;
+    border: none;
+    border-radius: 20px;
+
+    background: linear-gradient(
+        135deg,
+        #294e37,
+        #39734f
+    );
+
+    color: white;
+    box-shadow: 0 6px 18px #294e3718;
+}
+
+.overall-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.overall-heading h3 {
+    color: #c4d9c8;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 0;
+}
+
+.overall-heading strong {
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: -2px;
+    color: white;
+    line-height: 1;
+}
+
+.overall-progress-bar {
+    height: 8px;
+    background: #ffffff30;
+}
+
+#overall-progress-fill {
+    background: #c4e4c8;
+}
+
+#chapters-remaining {
+    color: #d1e2d4;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* Statistic cards */
+
+.stat-card {
+    border-radius: 16px;
+    box-shadow: 0 2px 8px #00000004;
+}
+
+.stat-card h2 {
+    color: #263b30;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-card p {
+    font-weight: 500;
+}
+
+/* Bible books */
+
+.book {
+    border-radius: 14px;
+    transition: border-color 0.2s ease;
+}
+
+.book[open] {
+    border-color: #a9cfb1;
+}
+
+summary {
+    min-height: 30px;
+}
+
+.progress-bar {
+    height: 5px;
+}
+
+.chapter {
+    border-radius: 9px;
+    font-weight: 500;
+    transition: background 0.15s ease,
+                transform 0.15s ease;
+}
+
+.chapter:active {
+    transform: scale(0.92);
+}
+
+/* Inputs and buttons */
+
+#book-search {
+    border-radius: 12px;
+}
+
+#open-quick-log,
+#save-quick-log,
+#add-reading {
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+/* Navigation */
+
+.bottom-nav {
+    gap: 6px;
+}
+
+.nav-button {
+    border-radius: 14px;
+    transition: background 0.2s ease,
+                color 0.2s ease;
+}
+
+/* Dialogs */
+
+#reading-dialog,
+#quick-log-dialog {
+    border-radius: 22px;
+}
+
+/* Dark mode refinements */
+
+.dark-mode .app-header .app-eyebrow {
+    color: #a9cfb1;
+}
+
+.dark-mode .overall-card {
+    background: linear-gradient(
+        135deg,
+        #294e37,
+        #365b40
+    );
+}
+
+.dark-mode .overall-heading strong {
+    color: white;
+}
+
+.dark-mode .overall-progress-bar {
+    background: #ffffff30;
+}
+
+.dark-mode #overall-progress-fill {
+    background: #c4e4c8;
+}
+
+.dark-mode #chapters-remaining {
+    color: #d1e2d4;
+}
+
+.dark-mode .stat-card h2 {
+    color: #e8eee9;
+}
+
+.dark-mode .book[open] {
+    border-color: #497c56;
+}
+
+/* Mobile refinements */
+
+@media (max-width: 600px) {
+
+    .app-header {
+        margin-top: 10px;
+        margin-bottom: 20px;
+    }
+
+    .overall-card {
+        padding: 20px;
+    }
+
+    .overall-heading strong {
+        font-size: 42px;
+    }
+
+    .overall-heading h3 {
+        font-size: 10px;
+        letter-spacing: 1.2px;
+    }
+
+    .dashboard {
+        gap: 12px;
+    }
+
+    .filter-panel,
+    .activity-section {
+        margin-top: 20px;
+    }
+
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}
+
+/* =================================
+   SMOOTH THEME TRANSITIONS
+================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    html,
+    body,
+    .stat-card,
+    .overall-card,
+    .calendar-card,
+    .book,
+    .chapter,
+    .bottom-nav,
+    .nav-button,
+    .calendar-day,
+    .progress-bar,
+    .progress-fill,
+    .overall-progress-bar,
+    #overall-progress-fill,
+    #theme-toggle,
+    #book-search,
+    .filter-row select,
+    #reading-dialog,
+    #quick-log-dialog,
+    #reading-date,
+    #quick-log-form input,
+    #quick-log-form select,
+    #quick-preview,
+    .complete-book,
+    h1,
+    h2,
+    h3,
+    p,
+    span,
+    strong,
+    label {
+
+        transition:
+            background-color 0.35s ease,
+            color 0.35s ease,
+            border-color 0.35s ease,
+            box-shadow 0.35s ease,
+            outline-color 0.35s ease;
+
+    }
+
+    .chapter {
+        transition:
+            background-color 0.35s ease,
+            color 0.35s ease,
+            transform 0.15s ease;
+    }
+
+    #overall-progress-fill {
+        transition:
+            width 0.3s ease,
+            background-color 0.35s ease;
+    }
+
+}

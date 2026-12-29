@@ -19,11 +19,29 @@
 </head>
 <body>
 
-    <h1>Bible Reading Tracker</h1>
-    <p>2027 Reading Progress</p>
+
+<header class="app-header">
+
+    <div>
+<p class="app-eyebrow">Scripture · 2027</p>
+<h1>Bible Tracker</h1>
+    </div>
+
+    <button id="theme-toggle"
+            aria-label="Switch to dark mode">
+
+        <svg id="theme-icon" viewBox="0 0 24 24">
+            <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1
+                     9 9 0 1 0 20.9 13.35Z"/>
+        </svg>
+
+    </button>
+
+</header>
 
 
-<div class="dashboard">
+
+<div class="dashboard app-page" id="dashboard-page">
 
     <div class="stats-grid">
 
@@ -63,7 +81,7 @@
     <div class="overall-card">
 
         <div class="overall-heading">
-            <h3>Overall Bible Progress</h3>
+            <h3>Your Journey Through Scripture</h3>
             <strong id="overall-percentage">0%</strong>
         </div>
 
@@ -78,7 +96,7 @@
 </div>
 
 
-<section class="activity-section">
+<section class="activity-section app-page" id="activity-page" hidden>
 
     <h2>Reading Activity</h2>
 
@@ -135,10 +153,18 @@
     </div>
 
 </section>
-
+<section class="app-page" id="bible-page" hidden>
 <div class="filter-panel">
 
+<div class="bible-heading">
+
     <h2>Explore the Bible</h2>
+
+    <button id="open-quick-log">
+        + Log Reading
+    </button>
+
+</div>
 
     <input
         type="search"
@@ -168,7 +194,7 @@
 </div>
 
     <div id="bible"></div>
-
+</section>
 <dialog id="reading-dialog">
 
     <div class="dialog-heading">
@@ -204,6 +230,106 @@
     </div>
 
 </dialog>
+
+<dialog id="quick-log-dialog">
+
+    <div class="dialog-heading">
+
+        <h2>Log Reading</h2>
+
+        <button id="close-quick-log" aria-label="Close">
+            &times;
+        </button>
+
+    </div>
+
+    <form id="quick-log-form">
+
+        <label for="quick-book">Book</label>
+
+        <select id="quick-book" required></select>
+
+        <div class="chapter-range">
+
+            <div>
+                <label for="quick-start">From chapter</label>
+
+                <input type="number"
+                       id="quick-start"
+                       min="1"
+                       value="1"
+                       required>
+            </div>
+
+            <div>
+                <label for="quick-end">To chapter</label>
+
+                <input type="number"
+                       id="quick-end"
+                       min="1"
+                       value="1"
+                       required>
+            </div>
+
+        </div>
+
+        <label for="quick-date">Date read</label>
+
+        <input type="date"
+               id="quick-date"
+               min="2027-01-01"
+               max="2027-12-31"
+               required>
+
+        <div id="quick-preview"></div>
+
+        <button type="submit" id="save-quick-log">
+            Record Reading
+        </button>
+
+    </form>
+
+</dialog>
+
+<nav class="bottom-nav" aria-label="Main navigation">
+
+    <button class="nav-button active"
+            data-page="dashboard-page"
+            aria-current="page">
+
+        <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+
+        <span>Dashboard</span>
+    </button>
+
+    <button class="nav-button" data-page="bible-page">
+
+        <svg viewBox="0 0 24 24">
+            <path d="M12 7C9 4 5 4 2 5V20C5 19 9 19 12 22C15 19 19 19 22 20V5C19 4 15 4 12 7Z"/>
+            <path d="M12 7V22"/>
+        </svg>
+
+        <span>Bible</span>
+    </button>
+
+    <button class="nav-button" data-page="activity-page">
+
+        <svg viewBox="0 0 24 24">
+            <path d="M4 20V13"/>
+            <path d="M9 20V8"/>
+            <path d="M14 20V11"/>
+            <path d="M19 20V3"/>
+        </svg>
+
+        <span>Activity</span>
+    </button>
+
+</nav>
 
     <script src="script.js"></script>
 </body>
